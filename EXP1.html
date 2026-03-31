@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.5">
+    <title> Class Timetable - Bapatla Engineering College</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #f8f9fa);
+            padding: 40px;
+            margin: 0;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #4a00e0, #8e2de2);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .info-bar {
+            display: flex;
+            justify-content: space-between;
+            background-color: #f0f4ff;
+            padding: 15px 30px;
+            font-weight: 600;
+            color: #4a00e0;
+            border-bottom: 3px solid #8e2de2;
+        }
+        .timetable {
+            padding: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        td {
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            background-color: #fafbff;
+            transition: background-color 0.3s;
+        }
+        tr:nth-child(even) td {
+            background-color: #f0f4ff;
+        }
+        tr:hover td {
+            background-color: #e6e9ff;
+        }
+        .break {
+            background-color: #d4fcff !important;
+            font-weight: bold;
+            color: #006d77;
+        }
+        .lab {
+            background-color: #fff3cd !important;
+            font-style: italic;
+            color: #856404;
+        }
+        .special {
+            background-color: #e2f0d9 !important;
+            color: #3d5a3a;
+        }
+        .coordinator {
+            text-align: center;
+            font-weight: bold;
+            color: #4a00e0;
+            margin: 20px 0;
+        }
+        .faculty-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .faculty-table th {
+            background: linear-gradient(90deg, #11998e, #38ef7d);
+            color: white;
+        }
+        .faculty-table td {
+            padding: 12px;
+            background-color: #f8fffe;
+        }
+        .faculty-table tr:nth-child(even) td {
+            background-color: #e8fff8;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #4a00e0;
+            color: white;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bapatla Engineering College (Autonomous) :: Bapatla</h1>
+            <p>Department of Information Technology</p>
+            <p>Class Time Tables for the A.Y. 2025-26, IV Semester</p>
+        </header>
+
+        <div class="info-bar">
+            <div>w.e.f.: 29.12.2025 &nbsp;&nbsp;|&nbsp;&nbsp; Class: II B.Tech, IT &nbsp;&nbsp;|&nbsp;&nbsp; Section: B</div>
+            <div>Room No: RPLH-02</div>
+        </div>
+
+        <div class="timetable">
+            <table>
+                <thead>
+                    <tr>
+                        <th>DAY/<br>TIME</th>
+                        <th>7:30-8:20</th>
+                        <th>8:20-9:10</th>
+                        <th>9:10-10:00</th>
+                        <th>10:00<br>to<br>10:30</th>
+                        <th>10:30-11:20</th>
+                        <th>11:20-12:10</th>
+                        <th>12:10-1:00</th>
+                        <th>1:00<br>to<br>2:00</th>
+                        <th>2:00-2:50</th>
+                        <th>2:50-3:40</th>
+                        <th>3:40-4:30</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MONDAY</strong></td>
+                        <td>DAA</td>
+                        <td>OS</td>
+                        <td>CO</td>
+                        <td class="break">B</td>
+                        <td>LINUX</td>
+                        <td>DBMS</td>
+                        <td>FWD</td>
+                        <td class="break">L</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>TUESDAY</strong></td>
+                        <td colspan="3" class="lab">FWD / RDBMS LAB</td>
+                        <td class="break">R</td>
+                        <td>DBMS</td>
+                        <td>OS</td>
+                        <td>CO</td>
+                        <td class="break">U</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>WEDNESDAY</strong></td>
+                        <td>OS</td>
+                        <td>DAA</td>
+                        <td>DBMS</td>
+                        <td class="break">E</td>
+                        <td>CO</td>
+                        <td>FWD</td>
+                        <td>COI</td>
+                        <td class="break">N</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>THURDAY</strong></td>
+                        <td>FWD</td>
+                        <td>DAA</td>
+                        <td>COI</td>
+                        <td class="break">A</td>
+                        <td colspan="3" class="lab">LINUX / FWD LAB</td>
+                        <td class="break">C</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>FRIDAY</strong></td>
+                        <td>DBMS</td>
+                        <td>DAA</td>
+                        <td>OS</td>
+                        <td class="break">K</td>
+                        <td>FWD</td>
+                        <td>LINUX</td>
+                        <td>Mentoring</td>
+                        <td class="break">H</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td><strong>SATURDAY</strong></td>
+                        <td colspan="3" class="lab">RDBMS / LINUX LAB</td>
+                        <td class="break">BREAK</td>
+                        <td>CO</td>
+                        <td colspan="2" class="special">Health, Wellness, Yoga<br>and Sports / CRT</td>
+                        <td class="break">H</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="Co-ordinator">Section Co-ordinator: Mrs. P. Surekha</p>
+
+            <table class="faculty-table">
+                <thead>
+                    <tr>
+                        <th>Sub.Code</th>
+                        <th>Subject Name</th>
+                        <th>Faculty Name</th>
+                        <th>Phone No.</th>
+                        <th>Sub.Code</th>
+                        <th>Subject Name</th>
+                        <th>Faculty Name</th>
+                        <th>Phone No.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>24IT401</td>
+                        <td>Computer Organization</td>
+                        <td>Mrs. T. Anusha</td>
+                        <td>9966901490</td>
+                        <td>24ITL401</td>
+                        <td>Linux Essentials Lab</td>
+                        <td>Mr. B. Venkataswamy<br>Mrs. S.K. Shareen</td>
+                        <td>9741105479</td>
+                    </tr>
+                    <tr>
+                        <td>24IT402</td>
+                        <td>Operating System</td>
+                        <td>Mrs. P. Surekha</td>
+                        <td>6303671890</td>
+                        <td>24MC01</td>
+                        <td>Constitution of India</td>
+                        <td>Miss. K. Deepika</td>
+                        <td>7981972459</td>
+                    </tr>
+                    <tr>
+                        <td>24IT403</td>
+                        <td>Front End Web Development</td>
+                        <td>Mr. P. RatnaPrakash</td>
+                        <td>7799809969</td>
+                        <td>24ITL402</td>
+                        <td>Frontend Web Development Lab</td>
+                        <td>Mr. P. Ratnaprakash<br>Mrs. T. Anusha</td>
+                        <td>7799809969</td>
+                    </tr>
+                    <tr>
+                        <td>24IT404</td>
+                        <td>Database Management System</td>
+                        <td>Dr. B. Krishnaiah</td>
+                        <td>9032244536</td>
+                        <td>24ITL403</td>
+                        <td>RDBMS Lab</td>
+                        <td>Dr. B. Krishnaiah<br>Mr. B.B.K. Prasad</td>
+                        <td>9032244536</td>
+                    </tr>
+                    <tr>
+                        <td>24IT405</td>
+                        <td>Design & Analysis of Algorithms</td>
+                        <td>Dr. V. Hanuman Kumar</td>
+                        <td>9032233745</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer>
+            Time Table Coordinator &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Head of the Department
+        </footer>
+    </div>
+</body>
+</html>

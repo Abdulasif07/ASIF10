@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora - Electronics Megastore</title>
+    <style>
+        /* --- CSS STYLING --- */
+        :root {
+            --brand-dark: #0f172a;       
+            --brand-primary: #0ea5e9;    
+            --brand-secondary: #facc15;  
+            --bg-gray: #f3f4f6;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-gray: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--bg-gray); color: var(--text-dark); overflow-x: hidden; }
+
+        /* --- HEADER --- */
+        header { background-color: var(--brand-dark); color: white; padding: 10px 0; position: sticky; top: 0; z-index: 1000; }
+        .header-main { display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto; padding: 0 20px; gap: 20px; flex-wrap: wrap; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: white; text-decoration: none; letter-spacing: -1px; }
+        .logo span { color: var(--brand-primary); }
+
+        .search-bar { flex-grow: 1; display: flex; max-width: 800px; border-radius: 4px; overflow: hidden; min-width: 200px; }
+        .search-bar input { width: 100%; padding: 10px 15px; border: none; outline: none; font-size: 1rem; }
+        .search-bar button { background-color: var(--brand-primary); border: none; padding: 0 20px; cursor: pointer; font-size: 1.2rem; color: white; }
+
+        .nav-icons { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; flex-shrink: 0; }
+        .icon-item { cursor: pointer; text-align: center; }
+        .icon-item small { display: block; opacity: 0.8; font-size: 0.75rem; }
+        
+        .cart-wrapper { position: relative; display: flex; align-items: center; font-weight: bold; }
+        .cart-badge { position: absolute; top: -8px; left: 10px; background-color: var(--brand-secondary); color: black; font-size: 0.75rem; padding: 1px 6px; border-radius: 10px; }
+
+        /* Sub Nav */
+        .sub-nav { background-color: #1e293b; color: white; padding: 8px 0; overflow-x: auto; white-space: nowrap; }
+        .sub-nav-content { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; gap: 25px; font-size: 0.9rem; }
+        .sub-nav a { text-decoration: none; color: white; cursor: pointer; }
+
+        /* --- SIDE PANELS --- */
+        .side-panel {
+            position: fixed; top: 0; width: 350px; max-width: 85%; height: 100vh;
+            background: white; z-index: 2000; transition: 0.3s ease; display: flex; flex-direction: column;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Positioning */
+        #category-panel { left: -100%; }
+        #cart-panel, #orders-panel { right: -100%; }
+        
+        /* Active States */
+        #category-panel.active { left: 0; }
+        #cart-panel.active, #orders-panel.active { right: 0; }
+
+        .panel-header { background: var(--brand-dark); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .panel-body { flex-grow: 1; overflow-y: auto; padding: 20px; }
+        .panel-footer { padding: 20px; border-top: 1px solid #ddd; background: #f9f9f9; }
+        .close-btn { cursor: pointer; font-size: 1.5rem; }
+
+        /* --- MODALS --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1999; display: none; }
+        .modal-overlay.active { display: block; }
+
+        .modal-box { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            background: white; padding: 30px; width: 90%; max-width: 400px; 
+            border-radius: 10px; z-index: 2001; display: none; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); animation: fadeIn 0.3s;
+        }
+        .modal-box.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, -55%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+        .form-group input, .form-group select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .modal-btn { width: 100%; padding: 12px; background: var(--brand-primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        .modal-btn:hover { background: #0284c7; }
+
+        /* Payment Specifics */
+        .payment-options { display: flex; gap: 10px; margin-bottom: 15px; }
+        .payment-card { border: 1px solid #ddd; padding: 10px; border-radius: 5px; flex: 1; text-align: center; cursor: pointer; font-size: 0.8rem; }
+        .payment-card.selected { border-color: var(--brand-primary); background: #e0f2fe; color: var(--brand-primary); font-weight: bold; }
+
+        /* Layout */
+        .hero { background: linear-gradient(to right, #0f172a, #1e293b); color: white; padding: 40px 20px; text-align: center; margin-bottom: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .product-card { background: white; border-radius: 8px; padding: 20px; border: 1px solid #e5e7eb; position: relative; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .img-area { height: 180px; display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .img-area img { max-height: 100%; max-width: 100%; }
+        .price { font-size: 1.6rem; font-weight: bold; margin-bottom: 5px; }
+        .add-cart-btn { width: 100%; background-color: var(--brand-secondary); border: none; padding: 10px; border-radius: 25px; font-weight: 600; cursor: pointer; }
+
+        .list-item { display: flex; align-items: center; margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .list-item img { width: 50px; height: 50px; object-fit: cover; margin-right: 10px; }
+        .remove-btn { background: #ff4d4d; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; }
+
+        /* Categories List */
+        .cat-group h3 { background: #f1f5f9; padding: 10px; font-size: 0.95rem; margin: 0; position: sticky; top: 0; }
+        .cat-group ul { list-style: none; padding: 10px; }
+        .cat-group li { padding: 5px 0; font-size: 0.9rem; cursor: pointer; }
+        .cat-group li:hover { color: var(--brand-primary); }
+
+        /* Animation */
+        .floating-active { animation: floatUpDown 3s ease-in-out infinite; }
+        @keyframes floatUpDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @media (max-width: 768px) { .header-main { flex-direction: column; } .nav-icons { margin-top: 10px; } .search-bar { width: 100%; margin-top: 10px; } }
+    </style>
+</head>
+<body>
+
+    <div class="modal-overlay" id="overlay" onclick="closeAllModals()"></div>
+
+    <header>
+        <div class="header-main">
+            <a href="#" class="logo">Nex<span>ora</span></a>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products...">
+                <button>🔍</button>
+            </div>
+            <div class="nav-icons">
+                <div class="icon-item" onclick="openLoginModal()">
+                    <small id="user-greeting-small">Hello, Sign in</small>
+                    <strong id="user-greeting-large">Account</strong>
+                </div>
+                <div class="icon-item" onclick="openOrders()">
+                    <small>Returns</small>
+                    <strong>& Orders</strong>
+                </div>
+                <div class="icon-item cart-wrapper" onclick="togglePanel('cart-panel')">
+                    <span class="cart-badge" id="cart-count">0</span>
+                    🛒 Cart
+                </div>
+            </div>
+        </div>
+        <div class="sub-nav">
+            <div class="sub-nav-content">
+                <a onclick="togglePanel('category-panel')">☰ All Categories</a>
+                <a href="#">Mobiles</a>
+                <a href="#">Laptops</a>
+                <a href="#">Audio</a>
+                <a href="#">Cameras</a>
+                <a href="#">Accessories</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="side-panel" id="category-panel">
+        <div class="panel-header"><h2>All Categories</h2><span class="close-btn" onclick="closeAllModals()">&times;</span></div>
+        <div class="panel-body">
+            <div class="cat-group"><h3>📱 Mobiles</h3><ul><li>Smartphones</li><li>Tablets</li><li>Accessories</li></ul></div>
+            <div class="cat-group"><h3>💻 Computers</h3><ul><li>Laptops</li><li>Desktops</li><li>Monitors</li></ul></div>
+            <div class="cat-group"><h3>🎧 Audio</h3><ul><li>Headphones</li><li>Speakers</li><li>Soundbars</li></ul></div>
+        </div>
+    </div>
+
+    <div class="side-panel" id="cart-panel">
+        <div class="panel-header"><h2>Shopping Cart</h2><span class="close-btn" onclick="closeAllModals()">&times;</span></div>
+        <div class="panel-body" id="cart-items-container"><p style="text-align:center; margin-top:20px; color:#888;">Your cart is empty.</p></div>
+        <div class="panel-footer">
+            <div style="display:flex; justify-content:space-between; font-weight:bold; margin-bottom:10px;">
+                <span>Total:</span><span id="cart-total">₹0</span>
+            </div>
+            <button class="modal-btn" style="background:var(--brand-secondary); color:black;" onclick="initiateCheckout()">Proceed to Buy</button>
+        </div>
+    </div>
+
+    <div class="side-panel" id="orders-panel">
+        <div class="panel-header"><h2>Your Orders</h2><span class="close-btn" onclick="closeAllModals()">&times;</span></div>
+        <div class="panel-body" id="orders-list"></div>
+    </div>
+
+    <div class="modal-box" id="login-modal">
+        <h2 style="margin-bottom:20px;">Sign In</h2>
+        <div class="form-group"><label>Username</label><input type="text" id="login-username" placeholder="Enter name"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="login-password" placeholder="Enter password"></div>
+        <button class="modal-btn" onclick="handleLogin()">Login</button>
+    </div>
+
+    <div class="modal-box" id="payment-modal" style="max-width: 450px;">
+        <h2 style="margin-bottom:15px;">Secure Payment</h2>
+        <div style="margin-bottom:15px; border-bottom:1px solid #eee; padding-bottom:10px;">
+            <p><strong>Total Amount:</strong> <span id="pay-amount" style="color:var(--brand-primary); font-size:1.2rem;">₹0</span></p>
+        </div>
+
+        <div class="payment-options">
+            <div class="payment-card selected" onclick="selectPayment('card', this)">Card</div>
+            <div class="payment-card" onclick="selectPayment('upi', this)">UPI</div>
+            <div class="payment-card" onclick="selectPayment('cod', this)">COD</div>
+        </div>
+
+        <div id="card-form">
+            <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 1234 5678"></div>
+            <div style="display:flex; gap:10px;">
+                <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+                <div class="form-group"><label>CVV</label><input type="password" placeholder="123"></div>
+            </div>
+            <div class="form-group"><label>Name on Card</label><input type="text" placeholder="John Doe"></div>
+        </div>
+
+        <div id="upi-form" style="display:none;">
+            <div class="form-group"><label>Enter UPI ID</label><input type="text" placeholder="example@oksbi"></div>
+            <p style="font-size:0.8rem; color:#666;">Google Pay, PhonePe, Paytm supported.</p>
+        </div>
+
+        <div id="cod-info" style="display:none;">
+            <p style="color:green; font-weight:bold; text-align:center;">Cash on Delivery Available!</p>
+            <p style="font-size:0.8rem; text-align:center;">Pay when your order arrives.</p>
+        </div>
+
+        <button class="modal-btn" style="margin-top:15px; background: #16a34a;" onclick="processPayment()">Pay Now</button>
+    </div>
+
+    <section class="hero">
+        <h1>Welcome to Nexora</h1>
+        <p>Premium Electronics. Up to 50% Off Today.</p>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="img-area"><img src="https://m.media-amazon.com/images/I/71jG+e7roXL._AC_SX679_.jpg"></div>
+                <div class="info-area">
+                    <h3>Apple MacBook Air M2</h3>
+                    <div class="price">₹94,990</div>
+                    <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="img-area"><img src="https://m.media-amazon.com/images/I/71d7rfcQwwL._AC_SX679_.jpg"></div>
+                <div class="info-area">
+                    <h3>iPhone 15 Pro Max</h3>
+                    <div class="price">₹1,56,900</div>
+                    <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="img-area"><img src="https://m.media-amazon.com/images/I/510uTHyDSGL._AC_SX679_.jpg"></div>
+                <div class="info-area">
+                    <h3>Dell XPS 13 Plus</h3>
+                    <div class="price">₹1,99,990</div>
+                    <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="img-area"><img src="https://m.media-amazon.com/images/I/51Q8DUDT2eL._AC_SX679_.jpg"></div>
+                <div class="info-area">
+                    <h3>Sony WH-1000XM5</h3>
+                    <div class="price">₹25,990</div>
+                    <button class="add-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer><p>&copy; 2024 Nexora Inc. All rights reserved.</p></footer>
+
+    <script>
+        // --- JAVASCRIPT ---
+        let cart = [];
+        let myOrders = []; // To store paid orders
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initFloating();
+        });
+
+        // 1. UI Control
+        function closeAllModals() {
+            document.getElementById('overlay').classList.remove('active');
+            document.querySelectorAll('.side-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.modal-box').forEach(m => m.classList.remove('active'));
+        }
+
+        function togglePanel(panelId) {
+            closeAllModals();
+            document.getElementById(panelId).classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        // 2. Login Logic
+        function openLoginModal() {
+            if(currentUser) {
+                if(confirm("Logout?")) {
+                    currentUser = null;
+                    document.getElementById('user-greeting-small').innerText = "Hello, Sign in";
+                    document.getElementById('user-greeting-large').innerText = "Account";
+                }
+            } else {
+                closeAllModals();
+                document.getElementById('login-modal').classList.add('active');
+                document.getElementById('overlay').classList.add('active');
+            }
+        }
+
+        function handleLogin() {
+            const name = document.getElementById('login-username').value;
+            if(name) {
+                currentUser = name;
+                document.getElementById('user-greeting-small').innerText = "Hello, " + name;
+                document.getElementById('user-greeting-large').innerText = "Account";
+                closeAllModals();
+            } else alert("Enter username");
+        }
+
+        // 3. Cart Logic
+        function addToCart(btn) {
+            const card = btn.closest('.product-card');
+            const title = card.querySelector('h3').innerText;
+            const price = parseInt(card.querySelector('.price').innerText.replace(/[^0-9]/g, ''));
+            const img = card.querySelector('img').src;
+
+            cart.push({ id: Date.now(), title, price, img });
+            updateCart();
+            togglePanel('cart-panel');
+        }
+
+        function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = "";
+            let total = 0;
+            
+            if(cart.length === 0) container.innerHTML = "<p style='text-align:center;margin-top:20px'>Empty</p>";
+            else {
+                cart.forEach(item => {
+                    total += item.price;
+                    container.innerHTML += `
+                        <div class="list-item">
+                            <img src="${item.img}">
+                            <div style="flex-grow:1"><div>${item.title}</div><small>₹${item.price.toLocaleString()}</small></div>
+                            <button class="remove-btn" onclick="removeFromCart(${item.id})">X</button>
+                        </div>`;
+                });
+            }
+            document.getElementById('cart-total').innerText = "₹" + total.toLocaleString('en-IN');
+            document.getElementById('pay-amount').innerText = "₹" + total.toLocaleString('en-IN');
+        }
+
+        function removeFromCart(id) { cart = cart.filter(x => x.id !== id); updateCart(); }
+
+        // 4. CHECKOUT & PAYMENT LOGIC
+        function initiateCheckout() {
+            if(cart.length === 0) { alert("Cart is empty!"); return; }
+            if(!currentUser) { alert("Please Login First!"); openLoginModal(); return; }
+
+            closeAllModals(); // Close cart
+            document.getElementById('payment-modal').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function selectPayment(type, el) {
+            document.querySelectorAll('.payment-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+
+            document.getElementById('card-form').style.display = 'none';
+            document.getElementById('upi-form').style.display = 'none';
+            document.getElementById('cod-info').style.display = 'none';
+
+            if(type === 'card') document.getElementById('card-form').style.display = 'block';
+            if(type === 'upi') document.getElementById('upi-form').style.display = 'block';
+            if(type === 'cod') document.getElementById('cod-info').style.display = 'block';
+        }
+
+        function processPayment() {
+            const btn = document.querySelector('#payment-modal button');
+            btn.innerText = "Processing...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("Payment Successful! Order Placed.");
+                
+                // Move cart items to orders
+                cart.forEach(item => {
+                    myOrders.push({
+                        ...item,
+                        date: new Date().toLocaleDateString(),
+                        orderId: 'NX-' + Math.floor(Math.random() * 10000)
+                    });
+                });
+
+                cart = []; // Empty Cart
+                updateCart();
+                closeAllModals();
+                btn.innerText = "Pay Now";
+                btn.disabled = false;
+                
+                // Auto open orders to show success
+                openOrders();
+            }, 2000);
+        }
+
+        // 5. Orders Logic
+        function openOrders() {
+            closeAllModals();
+            const list = document.getElementById('orders-list');
+            list.innerHTML = "";
+            
+            if(!currentUser) {
+                list.innerHTML = "<p style='text-align:center'>Please login to view orders.</p>";
+            } else if(myOrders.length === 0) {
+                 list.innerHTML = "<p style='text-align:center'>No previous orders.</p>";
+            } else {
+                myOrders.forEach(order => {
+                    list.innerHTML += `
+                        <div class="list-item">
+                            <img src="${order.img}">
+                            <div style="flex-grow:1">
+                                <strong>${order.title}</strong><br>
+                                <small>Order #${order.orderId} | ${order.date}</small>
+                            </div>
+                            <span style="background:#4ade80;color:#064e3b;padding:2px 6px;border-radius:4px;font-size:0.7rem">Paid</span>
+                        </div>
+                    `;
+                });
+            }
+            document.getElementById('orders-panel').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function initFloating() {
+            document.querySelectorAll('.product-card').forEach(c => {
+                c.classList.add('floating-active');
+                c.style.animationDelay = Math.random() * 2 + 's';
+            });
+        }
+    </script>
+</body>
+</html>
